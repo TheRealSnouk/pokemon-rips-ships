@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate static site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Parse HTML and check local references
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import sys
+          class Parser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key in ('src', 'href') and value and not value.startswith(('http', '//', '#', 'mailto:', 'data:')):
+                          ref = value.split('?')[0].split('#')[0].lstrip('/')
+                          if ref:
+                              self.refs.append(ref)
+          parser = Parser()
+          parser.feed(Path('index.html').read_text(encoding='utf-8'))
+          missing = [ref for ref in parser.refs if not Path(ref).exists()]
+          print('local references:', parser.refs)
+          if missing:
+              print('missing:', missing)
+              sys.exit(1)
+          PY
