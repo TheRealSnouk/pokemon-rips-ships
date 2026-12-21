@@ -18,3 +18,6 @@ Updated: 2026-12-20 (brain rollout; seeded from layout + history)
 ## Open questions for Dan
 - Is this page still actively promoted, or parked?
 - Any codes/offers due to rotate?
+
+## Audit 2026-12-21
+- Added read-only CI (HTML parse + local-reference check) and Dependabot for Actions; previously only Pages deploy, no CI. Page/codes/images untouched.
