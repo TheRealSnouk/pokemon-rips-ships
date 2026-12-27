@@ -4,7 +4,7 @@ Seeded 2026-12-20 from the repo layout and commit history. Correct it as
 the page changes; append corrections, do not delete history.
 
 ## What this is
-A single static landing page (`index.html`) promoting Dan's Pokémon
+A single static landing page (`index.html`) promoting owner's Pokémon
 "rips & ships" offer, with referral/offer codes and outbound links.
 No backend, no build step, no dependencies in the repo.
 
