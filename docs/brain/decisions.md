@@ -14,5 +14,5 @@ Append-only, newest at the bottom. Never edit an old entry; supersede it.
 
 ## 2026-12-20
 - Brain added (`AGENTS.md` + `docs/brain/`), preserve-first, additions
-  only, in the rollout across all of Dan's non-fork repos. No page, code,
+  only, in the rollout across all of owner's non-fork repos. No page, code,
   image, or verification file was changed.

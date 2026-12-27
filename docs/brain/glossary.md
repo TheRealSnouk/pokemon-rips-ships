@@ -2,7 +2,7 @@
 
 - **Rips & ships** — opening ("ripping") Pokémon packs live/on request and
   shipping the pulled cards to the buyer; the offer this page promotes.
-- **Referral/offer code** — a code on the page that credits Dan when a
+- **Referral/offer code** — a code on the page that credits owner when a
   visitor signs up or buys through it. Codes are exact strings; a typo
   silently sends the credit nowhere.
 - **OG image** — `og-image.png`, the preview picture shown when the page
@@ -11,4 +11,4 @@
   ownership to Google Search Console.
 - **Brain** — `AGENTS.md` + `docs/brain/`: context an AI tool reads first.
 - **Preserve-first** — additions/appends only; never delete or overwrite
-  Dan's existing data without his explicit say-so.
+  owner's existing data without his explicit say-so.
